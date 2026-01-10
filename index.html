@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Data Dashboard - SaaSify</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <div class="brand-icon">📊</div>
+                <span class="brand-text">SaaSify</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-page="dashboard">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#analytics" class="nav-link" data-page="analytics">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" class="nav-link" data-page="users">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link" data-page="projects">
+                        <span class="nav-icon">📁</span>
+                        <span class="nav-text">Projects</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-page="reports">
+                        <span class="nav-icon">📄</span>
+                        <span class="nav-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" class="nav-link" data-page="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-icon-btn" title="Notifications">
+                    <span>🔔</span>
+                    <span class="badge">3</span>
+                </button>
+                <button class="header-icon-btn" title="Messages">
+                    <span>💬</span>
+                    <span class="badge">5</span>
+                </button>
+                <div class="user-menu">
+                    <div class="user-avatar-small">JD</div>
+                    <span class="user-name-small">John Doe</span>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="page-content" id="pageContent">
+            <!-- Dashboard Overview -->
+            <section class="dashboard-page" data-page="dashboard">
+                <div class="page-header">
+                    <div class="header-content">
+                        <div>
+                            <h1 class="page-title">📊 Sales Analytics Dashboard</h1>
+                            <p class="page-subtitle">Upload your CSV file to view comprehensive sales analytics, insights, and performance metrics</p>
+                        </div>
+                        <div class="upload-section">
+                            <label for="csvUpload" class="upload-btn">
+                                <span>📁</span>
+                                <span>Upload CSV</span>
+                            </label>
+                            <input type="file" id="csvUpload" accept=".csv" style="display: none;">
+                            <button class="btn btn-secondary" id="resetDataBtn" style="display: none;">Reset to Default</button>
+                        </div>
+                    </div>
+                    <div id="uploadStatus" class="upload-status hidden"></div>
+                    <div id="cleaningReport" class="cleaning-report hidden"></div>
+                    <div id="timingSummary" class="timing-summary hidden"></div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid" id="salesStats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #3b82f6;">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-value" id="totalSales">$0</div>
+                            <div class="stat-change positive" id="totalSalesChange">All sales transactions</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #10b981;">📦</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Transactions</div>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-change positive" id="totalOrdersChange">All processed records</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #f59e0b;">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Unique Sales Team</div>
+                            <div class="stat-value" id="activeSalespeople">0</div>
+                            <div class="stat-change positive">Active salespeople count</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #ef4444;">📈</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Average Transaction Value</div>
+                            <div class="stat-value" id="avgOrderValue">$0</div>
+                            <div class="stat-change positive">Per transaction average</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Divider -->
+                <div class="section-divider">
+                    <h2 class="section-title-main">📈 Visual Analytics</h2>
+                    <p class="section-description">Interactive charts showing revenue distribution across products and regions</p>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>📊 Revenue by Product Category</h3>
+                        </div>
+                        <div class="chart-container">
+                            <div id="productChart" class="chart-visualization"></div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>🗺️ Revenue by Region</h3>
+                        </div>
+                        <div class="chart-container">
+                            <div id="regionChart" class="chart-visualization"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Divider -->
+                <div class="section-divider">
+                    <h2 class="section-title-main">📋 Transaction Details</h2>
+                    <p class="section-description">Recent transactions and top performing sales team members</p>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="tables-row">
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>📋 Recent Transactions</h3>
+                            <a href="#" class="view-all-link">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="recentSalesTable">
+                                <thead>
+                                    <tr id="recentSalesHeader">
+                                        <th>Date</th>
+                                        <th>Product</th>
+                                        <th>Salesperson</th>
+                                        <th>Amount</th>
+                                        <th>Region</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentSalesBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 2rem;">Loading sales data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div id="paginationControls" class="pagination-controls" style="display: none;">
+                                <div class="pagination-info">
+                                    <span id="paginationInfo">Page 1 of 1</span>
+                                </div>
+                                <div class="pagination-buttons">
+                                    <button class="pagination-btn" id="prevPageBtn" onclick="changePage(-1)">Previous</button>
+                                    <button class="pagination-btn" id="nextPageBtn" onclick="changePage(1)">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>🏆 Top Performers</h3>
+                            <a href="#" class="view-all-link">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="topSalespeopleTable">
+                                <thead>
+                                    <tr>
+                                        <th>Salesperson</th>
+                                        <th>Total Sales</th>
+                                        <th>Orders</th>
+                                        <th>Avg Order</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topSalespeopleBody">
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; padding: 2rem;">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Divider -->
+                <div class="section-divider">
+                    <h2 class="section-title-main">📊 Performance Breakdown</h2>
+                    <p class="section-description">Detailed analysis by product categories and regional performance</p>
+                </div>
+
+                <!-- Additional Sales Analytics -->
+                <div class="tables-row" style="margin-top: 1.5rem;">
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>📦 Product Performance</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="productSalesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Total Sales</th>
+                                        <th>Orders</th>
+                                        <th>Quantity</th>
+                                        <th>Avg Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productSalesBody">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; padding: 2rem;">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>🌍 Regional Analysis</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="regionSalesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>Total Sales</th>
+                                        <th>Orders</th>
+                                        <th>% of Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="regionSalesBody">
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; padding: 2rem;">Loading data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section class="dashboard-page hidden" data-page="analytics">
+                <div class="page-header">
+                    <h1 class="page-title">Analytics</h1>
+                    <p class="page-subtitle">Detailed analytics and insights</p>
+                </div>
+                <div class="analytics-content">
+                    <div class="analytics-card">
+                        <h3>Traffic Sources</h3>
+                        <div class="chart-container">
+                            <div class="chart-placeholder-text">📊 Analytics chart would appear here</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Page -->
+            <section class="dashboard-page hidden" data-page="users">
+                <div class="page-header">
+                    <h1 class="page-title">Users</h1>
+                    <p class="page-subtitle">Manage your users</p>
+                </div>
+                <div class="users-content">
+                    <div class="table-card">
+                        <div class="card-header">
+                            <h3>All Users</h3>
+                            <button class="btn btn-primary">Add User</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Doe</td>
+                                        <td>john@example.com</td>
+                                        <td>Admin</td>
+                                        <td><span class="status-badge success">Active</span></td>
+                                        <td>
+                                            <button class="action-btn">Edit</button>
+                                            <button class="action-btn danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jane Smith</td>
+                                        <td>jane@example.com</td>
+                                        <td>User</td>
+                                        <td><span class="status-badge success">Active</span></td>
+                                        <td>
+                                            <button class="action-btn">Edit</button>
+                                            <button class="action-btn danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bob Johnson</td>
+                                        <td>bob@example.com</td>
+                                        <td>User</td>
+                                        <td><span class="status-badge pending">Inactive</span></td>
+                                        <td>
+                                            <button class="action-btn">Edit</button>
+                                            <button class="action-btn danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Page -->
+            <section class="dashboard-page hidden" data-page="projects">
+                <div class="page-header">
+                    <h1 class="page-title">Projects</h1>
+                    <p class="page-subtitle">Manage your projects</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>Website Redesign</h3>
+                        <p>Complete redesign of company website</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75% Complete</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>Mobile App</h3>
+                        <p>New mobile application development</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span>45% Complete</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>API Integration</h3>
+                        <p>Third-party API integration</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                            <span>90% Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section class="dashboard-page hidden" data-page="reports">
+                <div class="page-header">
+                    <h1 class="page-title">Reports</h1>
+                    <p class="page-subtitle">Generate and view reports</p>
+                </div>
+                <div class="reports-content">
+                    <div class="report-card">
+                        <h3>Monthly Report</h3>
+                        <p>January 2024</p>
+                        <button class="btn btn-primary">Download</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Quarterly Report</h3>
+                        <p>Q4 2023</p>
+                        <button class="btn btn-primary">Download</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section class="dashboard-page hidden" data-page="settings">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Manage your account settings</p>
+                </div>
+                <div class="settings-content">
+                    <div class="settings-card">
+                        <h3>General Settings</h3>
+                        <div class="setting-item">
+                            <label>Company Name</label>
+                            <input type="text" value="SaaSify" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Email</label>
+                            <input type="email" value="admin@saasify.com" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Timezone</label>
+                            <select class="setting-input">
+                                <option>UTC-5 (EST)</option>
+                                <option>UTC-8 (PST)</option>
+                                <option>UTC+0 (GMT)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Email notifications</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Push notifications</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span>SMS notifications</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="streaming-csv.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
